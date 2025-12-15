@@ -3,6 +3,7 @@ import './ProductMenu.css'
 
 const ProductMenu = ({ isOpen, onClose }) => {
   const [selectedCategory, setSelectedCategory] = useState(null)
+  const [selectedSubcategory, setSelectedSubcategory] = useState(null)
 
   const productCategories = {
     'Swimming Pools': {
@@ -103,10 +104,16 @@ const ProductMenu = ({ isOpen, onClose }) => {
 
   const handleCategoryClick = (category) => {
     setSelectedCategory(category)
+    setSelectedSubcategory(null)
   }
 
   const handleBack = () => {
     setSelectedCategory(null)
+    setSelectedSubcategory(null)
+  }
+
+  const handleBackToSubcategories = () => {
+    setSelectedSubcategory(null)
   }
 
   if (!isOpen) return null
@@ -153,17 +160,41 @@ const ProductMenu = ({ isOpen, onClose }) => {
               ← Back to Categories
             </button>
             <h2 className="product-menu-title">{selectedCategory}</h2>
-            <div className="subcategories-list">
-              {productCategories[selectedCategory].subcategories.map((item, index) => (
-                <div key={index} className="subcategory-item">
-                  <div className="subcategory-info">
-                    <h3 className="subcategory-name">{item.name}</h3>
-                    <p className="subcategory-price">{item.price}</p>
+
+            {!selectedSubcategory ? (
+              <div className="subcategories-list">
+                {productCategories[selectedCategory].subcategories.map((item, index) => (
+                  <div key={index} className="subcategory-item">
+                    <div className="subcategory-info">
+                      <h3 className="subcategory-name">{item.name}</h3>
+                      <p className="subcategory-price">{item.price}</p>
+                    </div>
+                    <button
+                      className="subcategory-button"
+                      onClick={() => setSelectedSubcategory(item)}
+                    >
+                      View Details
+                    </button>
                   </div>
-                  <button className="subcategory-button">View Details</button>
+                ))}
+              </div>
+            ) : (
+              <div className="subcategory-details">
+                <button className="back-button secondary" onClick={handleBackToSubcategories}>
+                  ← Back to {selectedCategory}
+                </button>
+                <h3 className="subcategory-name">{selectedSubcategory.name}</h3>
+                <p className="subcategory-price">{selectedSubcategory.price}</p>
+                <p className="subcategory-description">
+                  Detailed specifications, sizing, and finish options are available for this product.
+                  Contact us for tailored recommendations, lead times, and bundled pricing.
+                </p>
+                <div className="subcategory-actions">
+                  <button className="subcategory-button primary">Contact for Quote</button>
+                  <button className="subcategory-button secondary">Download Spec</button>
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
           </div>
         )}
       </div>
