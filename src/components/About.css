@@ -1,0 +1,137 @@
+.about {
+  width: 100%;
+  background: #f5f5f0;
+  padding: 5rem 2rem;
+}
+
+.about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text {
+  color: #1a365d;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.about-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  color: #4a5568;
+}
+
+.about-button {
+  background: #2563eb;
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.about-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+}
+
+.about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-icon-container {
+  text-align: center;
+}
+
+.about-icon-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  border: 3px solid #1a365d;
+  box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2);
+}
+
+.about-icon {
+  font-size: 5rem;
+}
+
+.about-icon-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a365d;
+}
+
+@media (max-width: 968px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .about-title {
+    font-size: 2.5rem;
+  }
+  
+  .about-icon-circle {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .about-icon {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 4rem 1.5rem;
+  }
+  
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .about-description {
+    font-size: 1rem;
+  }
+  
+  .about-icon-circle {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .about-icon {
+    font-size: 3.5rem;
+  }
+  
+  .about-icon-text {
+    font-size: 1.25rem;
+  }
+}
+
+

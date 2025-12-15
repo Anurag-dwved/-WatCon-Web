@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATCON - Complete Project Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #1a365d;
+            background: white;
+            padding: 40px;
+        }
+        
+        .cover-page {
+            text-align: center;
+            padding: 100px 40px;
+            border-bottom: 4px solid #1a365d;
+            margin-bottom: 50px;
+        }
+        
+        .cover-page h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a365d;
+            margin-bottom: 20px;
+        }
+        
+        .cover-page .subtitle {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin-bottom: 40px;
+        }
+        
+        .cover-page .company {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 60px;
+        }
+        
+        .cover-page .date {
+            font-size: 1rem;
+            color: #4a5568;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a365d;
+            margin: 40px 0 20px 0;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin: 30px 0 15px 0;
+            border-left: 4px solid #2563eb;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a365d;
+            margin: 20px 0 10px 0;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin: 15px 0 8px 0;
+        }
+        
+        p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin: 10px 0 10px 30px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .section {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background: #f5f5f0;
+            border: 2px solid #dbeafe;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: #f5f5f0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .feature-item h4 {
+            color: #1a365d;
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #dbeafe;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #1a365d;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f5f5f0;
+        }
+        
+        .color-swatch {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            border: 2px solid #ddd;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        
+        .toc {
+            background: #f5f5f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #dbeafe;
+            text-align: center;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover-page">
+        <h1>WATCON</h1>
+        <div class="subtitle">Complete Project Documentation</div>
+        <div class="company">Engineering the Future of Aquatic Infrastructure</div>
+        <div class="date">Generated: <span id="currentDate"></span></div>
+    </div>
+
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#overview">1. Project Overview</a></li>
+            <li><a href="#features">2. Features</a></li>
+            <li><a href="#tech-stack">3. Technology Stack</a></li>
+            <li><a href="#installation">4. Installation & Setup</a></li>
+            <li><a href="#structure">5. Project Structure</a></li>
+            <li><a href="#components">6. Components Documentation</a></li>
+            <li><a href="#design">7. Design System</a></li>
+            <li><a href="#functionality">8. Key Functionality</a></li>
+            <li><a href="#deployment">9. Deployment Guide</a></li>
+            <li><a href="#customization">10. Customization Guide</a></li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <section id="overview" class="section">
+        <h1>1. Project Overview</h1>
+        
+        <h2>1.1 Introduction</h2>
+        <p>
+            WATCON is a modern, responsive website template designed for aquatic infrastructure and pool equipment solutions. 
+            The website showcases precision-engineered systems and exclusive products for professionals across the globe. 
+            Built with React 18 and Vite, it features a clean, professional UI with an aquatic theme that matches the brand identity.
+        </p>
+        
+        <h2>1.2 Project Purpose</h2>
+        <p>
+            This website serves as a comprehensive platform for WATCON to:
+        </p>
+        <ul>
+            <li>Showcase product categories and technology solutions</li>
+            <li>Provide detailed product specifications and pricing</li>
+            <li>Enable customers to download product specification sheets</li>
+            <li>Collect newsletter subscriptions</li>
+            <li>Display company statistics and client success stories</li>
+            <li>Facilitate quote requests and contact</li>
+        </ul>
+        
+        <h2>1.3 Key Highlights</h2>
+        <div class="info-box">
+            <strong>✓ Fully Responsive Design</strong> - Works seamlessly on desktop, tablet, and mobile devices<br>
+            <strong>✓ Interactive Product Cards</strong> - Clickable technology solutions with detailed modals<br>
+            <strong>✓ Download Functionality</strong> - Generate and download product specification sheets<br>
+            <strong>✓ Modern UI/UX</strong> - Clean, professional design with smooth animations<br>
+            <strong>✓ SEO Friendly</strong> - Semantic HTML and optimized structure
+        </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="features" class="section">
+        <h1>2. Features</h1>
+        
+        <h2>2.1 Core Features</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h4>Hero Section</h4>
+                <p>Ocean-themed background with compelling headline "Engineering the Future of Aquatic Infrastructure" and call-to-action button.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Product Categories</h4>
+                <p>Five main categories: Filtration, Pumps, Air Blowers, Pool Cleaning Equipment, and Robotic Pool Cleaners.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Technology Solutions</h4>
+                <p>Three featured products with clickable cards that open detailed specification modals.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Product Detail Modal</h4>
+                <p>Comprehensive product information including price, quality, weight, dimensions, power rating, warranty, features, and technical specifications.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Download Spec Sheets</h4>
+                <p>Generate and download HTML specification sheets for any product with professional formatting.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Digital Catalogue</h4>
+                <p>Showcase of product catalogues with visual mockups and download option.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Statistics Banner</h4>
+                <p>Key metrics display: 12,000+ sites, 80+ countries, 100+ distributors.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Newsletter Subscription</h4>
+                <p>Email subscription form with WIBI branding and validation.</p>
+            </div>
+        </div>
+        
+        <h2>2.2 Interactive Features</h2>
+        <ul>
+            <li><strong>Clickable Product Cards:</strong> All technology solution cards are clickable and open detailed modals</li>
+            <li><strong>Product Menu:</strong> Dropdown menu showing all product categories and subcategories with pricing</li>
+            <li><strong>Smooth Scrolling:</strong> Navigation links smoothly scroll to respective sections</li>
+            <li><strong>Hover Effects:</strong> Interactive hover states on buttons, cards, and links</li>
+            <li><strong>Modal System:</strong> Product detail modals with close functionality and backdrop click to close</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="tech-stack" class="section">
+        <h1>3. Technology Stack</h1>
+        
+        <h2>3.1 Frontend Framework</h2>
+        <table>
+            <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>React</td>
+                <td>18.2.0</td>
+                <td>UI framework with hooks and functional components</td>
+            </tr>
+            <tr>
+                <td>React DOM</td>
+                <td>18.2.0</td>
+                <td>React rendering for web</td>
+            </tr>
+            <tr>
+                <td>Vite</td>
+                <td>5.0.8</td>
+                <td>Build tool and development server</td>
+            </tr>
+            <tr>
+                <td>@vitejs/plugin-react</td>
+                <td>4.2.1</td>
+                <td>Vite plugin for React support</td>
+            </tr>
+        </table>
+        
+        <h2>3.2 Styling</h2>
+        <ul>
+            <li><strong>CSS3:</strong> Custom styling with modern features (Grid, Flexbox, Animations)</li>
+            <li><strong>Inter Font:</strong> Google Fonts for professional typography</li>
+            <li><strong>Component-based CSS:</strong> Each component has its own CSS file for modularity</li>
+        </ul>
+        
+        <h2>3.3 Development Tools</h2>
+        <ul>
+            <li><strong>Node.js:</strong> Runtime environment (v16 or higher required)</li>
+            <li><strong>npm/yarn:</strong> Package manager</li>
+            <li><strong>Vite Dev Server:</strong> Fast HMR (Hot Module Replacement) development server</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="installation" class="section">
+        <h1>4. Installation & Setup</h1>
+        
+        <h2>4.1 Prerequisites</h2>
+        <ul>
+            <li>Node.js (v16 or higher)</li>
+            <li>npm or yarn package manager</li>
+            <li>Modern web browser (Chrome, Firefox, Safari, Edge)</li>
+        </ul>
+        
+        <h2>4.2 Installation Steps</h2>
+        
+        <h3>Step 1: Install Dependencies</h3>
+        <div class="code-block">
+npm install
+</div>
+        
+        <h3>Step 2: Start Development Server</h3>
+        <div class="code-block">
+npm run dev
+</div>
+        <p>The development server will start on <code>http://localhost:5173</code></p>
+        
+        <h3>Step 3: Build for Production</h3>
+        <div class="code-block">
+npm run build
+</div>
+        <p>This creates an optimized production build in the <code>dist</code> directory.</p>
+        
+        <h3>Step 4: Preview Production Build</h3>
+        <div class="code-block">
+npm run preview
+</div>
+        <p>Preview the production build locally before deployment.</p>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="structure" class="section">
+        <h1>5. Project Structure</h1>
+        
+        <h2>5.1 Directory Structure</h2>
+        <div class="code-block">
+watcon/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx              # Navigation bar with WATCON logo
+│   │   ├── Navbar.css
+│   │   ├── Hero.jsx                # Hero section with ocean background
+│   │   ├── Hero.css
+│   │   ├── ProductCategories.jsx   # Product category showcase
+│   │   ├── ProductCategories.css
+│   │   ├── TechnologySolutions.jsx # Technology solutions with clickable cards
+│   │   ├── TechnologySolutions.css
+│   │   ├── ProductDetailModal.jsx  # Product detail modal with specs
+│   │   ├── ProductDetailModal.css
+│   │   ├── Catalogue.jsx           # Digital catalogue section
+│   │   ├── Catalogue.css
+│   │   ├── About.jsx               # About us section
+│   │   ├── About.css
+│   │   ├── Stats.jsx               # Statistics banner
+│   │   ├── Stats.css
+│   │   ├── ClientStories.jsx       # Client success stories
+│   │   ├── ClientStories.css
+│   │   ├── Newsletter.jsx         # Newsletter subscription
+│   │   ├── Newsletter.css
+│   │   ├── Footer.jsx              # Footer with quote section
+│   │   ├── Footer.css
+│   │   └── ProductMenu.jsx         # Product menu modal
+│   ├── App.jsx                     # Main app component
+│   ├── App.css                     # Global app styles
+│   ├── main.jsx                    # React entry point
+│   └── index.css                   # Base styles
+├── index.html                      # HTML template
+├── package.json                    # Dependencies and scripts
+├── vite.config.js                  # Vite configuration
+├── noble-nautica-data.json         # Product data and content
+├── README.md                       # Project documentation
+└── PROJECT_REPORT.html             # This report
+</div>
+        
+        <h2>5.2 Key Files</h2>
+        <table>
+            <tr>
+                <th>File</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>src/App.jsx</td>
+                <td>Main application component that renders all sections</td>
+            </tr>
+            <tr>
+                <td>src/main.jsx</td>
+                <td>React entry point that renders the App component</td>
+            </tr>
+            <tr>
+                <td>index.html</td>
+                <td>HTML template with meta tags and font imports</td>
+            </tr>
+            <tr>
+                <td>package.json</td>
+                <td>Project dependencies and npm scripts</td>
+            </tr>
+            <tr>
+                <td>vite.config.js</td>
+                <td>Vite build configuration</td>
+            </tr>
+            <tr>
+                <td>noble-nautica-data.json</td>
+                <td>Product data, content, and configuration</td>
+            </tr>
+        </table>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="components" class="section">
+        <h1>6. Components Documentation</h1>
+        
+        <h2>6.1 Navbar Component</h2>
+        <p><strong>File:</strong> <code>src/components/Navbar.jsx</code></p>
+        <p><strong>Purpose:</strong> Fixed navigation bar with WATCON logo and menu links</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>Fixed position with scroll effect</li>
+            <li>WATCON logo with "W" icon</li>
+            <li>Navigation links: Home, Products, About, Contact</li>
+            <li>Product menu integration</li>
+        </ul>
+        
+        <h2>6.2 Hero Component</h2>
+        <p><strong>File:</strong> <code>src/components/Hero.jsx</code></p>
+        <p><strong>Purpose:</strong> Main hero section with ocean background and headline</p>
+        <p><strong>Content:</strong></p>
+        <ul>
+            <li>Headline: "Engineering the Future of Aquatic Infrastructure"</li>
+            <li>Description paragraph</li>
+            <li>"Explore Our Product" call-to-action button</li>
+        </ul>
+        
+        <h2>6.3 TechnologySolutions Component</h2>
+        <p><strong>File:</strong> <code>src/components/TechnologySolutions.jsx</code></p>
+        <p><strong>Purpose:</strong> Displays three technology solution products</p>
+        <p><strong>Products:</strong></p>
+        <ol>
+            <li>NN-FC-TM SERIES Filtration Combo</li>
+            <li>NN-VSP-PP Variable-Speed Pumps</li>
+            <li>Radial Flow Gas Pump</li>
+        </ol>
+        <p><strong>Functionality:</strong> Each card is clickable and opens ProductDetailModal</p>
+        
+        <h2>6.4 ProductDetailModal Component</h2>
+        <p><strong>File:</strong> <code>src/components/ProductDetailModal.jsx</code></p>
+        <p><strong>Purpose:</strong> Displays comprehensive product information</p>
+        <p><strong>Information Displayed:</strong></p>
+        <ul>
+            <li>Product title and summary</li>
+            <li>Price range</li>
+            <li>Quality grade</li>
+            <li>Weight specifications</li>
+            <li>Dimensions</li>
+            <li>Power rating</li>
+            <li>Warranty information</li>
+            <li>Key features list</li>
+            <li>Technical specifications table</li>
+        </ul>
+        <p><strong>Actions:</strong></p>
+        <ul>
+            <li>Contact for Quote button</li>
+            <li>Download Spec Sheet button (generates HTML file)</li>
+        </ul>
+        
+        <h2>6.5 Other Components</h2>
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>ProductCategories</td>
+                <td>Displays five product categories with icons</td>
+            </tr>
+            <tr>
+                <td>Catalogue</td>
+                <td>Digital catalogue showcase with mockups</td>
+            </tr>
+            <tr>
+                <td>About</td>
+                <td>Company mission and vision section</td>
+            </tr>
+            <tr>
+                <td>Stats</td>
+                <td>Statistics banner with key metrics</td>
+            </tr>
+            <tr>
+                <td>ClientStories</td>
+                <td>Client success stories and testimonials</td>
+            </tr>
+            <tr>
+                <td>Newsletter</td>
+                <td>Email subscription form</td>
+            </tr>
+            <tr>
+                <td>Footer</td>
+                <td>Quote request section and About Us overlay</td>
+            </tr>
+        </table>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="design" class="section">
+        <h1>7. Design System</h1>
+        
+        <h2>7.1 Color Palette</h2>
+        <table>
+            <tr>
+                <th>Color Name</th>
+                <th>Hex Code</th>
+                <th>Usage</th>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: #1a365d;"></span>Primary Blue</td>
+                <td>#1a365d</td>
+                <td>Main brand color, headings, buttons</td>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: #1e3a8a;"></span>Medium Blue</td>
+                <td>#1e3a8a</td>
+                <td>Secondary elements, backgrounds</td>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: #2563eb;"></span>Light Blue</td>
+                <td>#2563eb</td>
+                <td>Accents, hover states, links</td>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: #dbeafe;"></span>Accent Blue</td>
+                <td>#dbeafe</td>
+                <td>Light backgrounds, cards</td>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: #f5f5f0;"></span>Background</td>
+                <td>#f5f5f0</td>
+                <td>Page background, section backgrounds</td>
+            </tr>
+            <tr>
+                <td><span class="color-swatch" style="background: rgba(200, 210, 220, 0.85);"></span>Navbar</td>
+                <td>rgba(200, 210, 220, 0.85)</td>
+                <td>Navigation bar background</td>
+            </tr>
+        </table>
+        
+        <h2>7.2 Typography</h2>
+        <ul>
+            <li><strong>Font Family:</strong> Inter (Google Fonts)</li>
+            <li><strong>Headings:</strong> Bold (700-800 weight)</li>
+            <li><strong>Body Text:</strong> Regular (400-500 weight)</li>
+            <li><strong>Font Sizes:</strong>
+                <ul>
+                    <li>Hero Title: 4.5rem</li>
+                    <li>Section Titles: 2.5-3.5rem</li>
+                    <li>Body Text: 1rem-1.25rem</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <h2>7.3 Responsive Breakpoints</h2>
+        <ul>
+            <li><strong>Desktop:</strong> 1400px max-width</li>
+            <li><strong>Tablet:</strong> 968px</li>
+            <li><strong>Mobile:</strong> 768px</li>
+        </ul>
+        
+        <h2>7.4 Spacing & Layout</h2>
+        <ul>
+            <li>Section Padding: 4-5rem vertical, 2rem horizontal</li>
+            <li>Container Max Width: 1400px</li>
+            <li>Grid Gaps: 2-4rem</li>
+            <li>Border Radius: 12-16px for cards, 12px for buttons</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="functionality" class="section">
+        <h1>8. Key Functionality</h1>
+        
+        <h2>8.1 Product Detail Modal</h2>
+        <p>The product detail modal is triggered when clicking on any technology solution card. It displays:</p>
+        <ul>
+            <li>Product image/icon</li>
+            <li>Product title and summary</li>
+            <li>Specifications grid (Price, Quality, Weight, Dimensions, Power Rating, Warranty)</li>
+            <li>Key features list with checkmarks</li>
+            <li>Technical specifications table</li>
+            <li>Action buttons (Contact for Quote, Download Spec Sheet)</li>
+        </ul>
+        
+        <h2>8.2 Download Functionality</h2>
+        <p>When users click "Download Spec Sheet", the system:</p>
+        <ol>
+            <li>Generates a formatted HTML document with all product information</li>
+            <li>Includes company branding (WATCON)</li>
+            <li>Formats specifications, features, and technical details</li>
+            <li>Creates a downloadable file named: <code>[Product_Name]_Specification_Sheet.html</code></li>
+            <li>File can be opened in browser or converted to PDF using browser's print function</li>
+        </ol>
+        
+        <h2>8.3 Product Data Structure</h2>
+        <div class="code-block">
+{
+  title: 'Product Name',
+  description: 'Product description',
+  summary: 'Detailed summary',
+  price: 'Price range',
+  quality: 'Quality grade',
+  weight: 'Weight specification',
+  dimensions: 'Dimensions',
+  powerRating: 'Power rating',
+  warranty: 'Warranty period',
+  features: ['Feature 1', 'Feature 2', ...],
+  specifications: {
+    'Spec Name': 'Spec Value',
+    ...
+  }
+}
+</div>
+        
+        <h2>8.4 Navigation Features</h2>
+        <ul>
+            <li><strong>Smooth Scrolling:</strong> Navigation links smoothly scroll to sections</li>
+            <li><strong>Fixed Navbar:</strong> Navigation bar stays fixed at top with scroll effect</li>
+            <li><strong>Product Menu:</strong> Clicking "Products" opens a modal with all product categories</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="deployment" class="section">
+        <h1>9. Deployment Guide</h1>
+        
+        <h2>9.1 Build Process</h2>
+        <ol>
+            <li>Run <code>npm run build</code> to create production build</li>
+            <li>Optimized files will be in the <code>dist</code> directory</li>
+            <li>Test the build locally with <code>npm run preview</code></li>
+        </ol>
+        
+        <h2>9.2 Deployment Options</h2>
+        
+        <h3>Option 1: Static Hosting (Recommended)</h3>
+        <p>Deploy the <code>dist</code> folder to:</p>
+        <ul>
+            <li>Netlify</li>
+            <li>Vercel</li>
+            <li>GitHub Pages</li>
+            <li>Amazon S3 + CloudFront</li>
+            <li>Any static hosting service</li>
+        </ul>
+        
+        <h3>Option 2: Traditional Web Server</h3>
+        <p>Upload the <code>dist</code> folder contents to your web server's public directory (e.g., <code>public_html</code> or <code>www</code>)</p>
+        
+        <h2>9.3 Environment Configuration</h2>
+        <p>No environment variables are required for basic functionality. All configuration is in the codebase.</p>
+        
+        <h2>9.4 Post-Deployment Checklist</h2>
+        <ul>
+            <li>✓ Verify all pages load correctly</li>
+            <li>✓ Test product modal functionality</li>
+            <li>✓ Test download functionality</li>
+            <li>✓ Verify responsive design on mobile devices</li>
+            <li>✓ Check all navigation links</li>
+            <li>✓ Test newsletter subscription form</li>
+            <li>✓ Verify images and assets load correctly</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section id="customization" class="section">
+        <h1>10. Customization Guide</h1>
+        
+        <h2>10.1 Updating Product Data</h2>
+        <p>Edit product information in <code>src/components/TechnologySolutions.jsx</code>:</p>
+        <ul>
+            <li>Modify the <code>products</code> array</li>
+            <li>Update titles, descriptions, prices, specifications</li>
+            <li>Add or remove products</li>
+        </ul>
+        
+        <h2>10.2 Changing Colors</h2>
+        <p>Update colors in component CSS files:</p>
+        <ul>
+            <li>Primary colors: <code>#1a365d</code></li>
+            <li>Secondary colors: <code>#1e3a8a</code>, <code>#2563eb</code></li>
+            <li>Background: <code>#f5f5f0</code></li>
+        </ul>
+        
+        <h2>10.3 Modifying Content</h2>
+        <ul>
+            <li><strong>Hero Section:</strong> Edit <code>src/components/Hero.jsx</code></li>
+            <li><strong>About Section:</strong> Edit <code>src/components/About.jsx</code></li>
+            <li><strong>Statistics:</strong> Edit <code>src/components/Stats.jsx</code></li>
+            <li><strong>Footer:</strong> Edit <code>src/components/Footer.jsx</code></li>
+        </ul>
+        
+        <h2>10.4 Adding New Components</h2>
+        <ol>
+            <li>Create new component file in <code>src/components/</code></li>
+            <li>Create corresponding CSS file</li>
+            <li>Import and add to <code>src/App.jsx</code></li>
+            <li>Follow existing component structure and styling patterns</li>
+        </ol>
+        
+        <h2>10.5 Updating Logo</h2>
+        <p>The logo is currently set to "WATCON" with "W" icon. To change:</p>
+        <ul>
+            <li>Update <code>src/components/Navbar.jsx</code></li>
+            <li>Update <code>src/components/Footer.jsx</code></li>
+            <li>Update <code>src/components/Newsletter.jsx</code> (if needed)</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section class="section">
+        <h1>11. Browser Support</h1>
+        <ul>
+            <li>Chrome (latest)</li>
+            <li>Firefox (latest)</li>
+            <li>Safari (latest)</li>
+            <li>Edge (latest)</li>
+        </ul>
+        
+        <h1>12. Performance</h1>
+        <ul>
+            <li>Optimized build with Vite</li>
+            <li>Code splitting and lazy loading ready</li>
+            <li>Minified CSS and JavaScript in production</li>
+            <li>Optimized images and assets</li>
+        </ul>
+        
+        <h1>13. Maintenance</h1>
+        <ul>
+            <li>Regular dependency updates recommended</li>
+            <li>Monitor for security updates</li>
+            <li>Keep React and Vite versions current</li>
+            <li>Test after major dependency updates</li>
+        </ul>
+    </section>
+
+    <div class="footer">
+        <p><strong>WATCON - Engineering the Future of Aquatic Infrastructure</strong></p>
+        <p>This document was generated automatically. For questions or support, please contact WATCON.</p>
+        <p>© 2024 WATCON. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+    </script>
+</body>
+</html>
+

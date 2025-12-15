@@ -1,0 +1,227 @@
+{
+  "brand": {
+    "name": "Noble Nautica",
+    "tagline": "Engineering the Future of Aquatic Infrastructure",
+    "logo": {
+      "icon": "N",
+      "topText": "NOBLE",
+      "bottomText": "NAUTICA"
+    },
+    "colors": {
+      "primary": "#1a365d",
+      "medium": "#1e3a8a",
+      "light": "#2563eb",
+      "accent": "#dbeafe",
+      "background": "#f5f5f0",
+      "navbar": "rgba(200, 210, 220, 0.85)"
+    }
+  },
+  "navigation": {
+    "links": [
+      { "text": "Home", "href": "#home" },
+      { "text": "Products", "href": "#products" },
+      { "text": "About", "href": "#about" },
+      { "text": "Contact", "href": "#contact" }
+    ]
+  },
+  "hero": {
+    "title": "Engineering the Future of\nAquatic Infrastructure",
+    "description": "From Olympic-sized pools to wellness retreats, Noble Nautica delivers precision-engineered systems and exclusive products, defined by a legacy of craftsmanship and trusted by professionals across the globe.",
+    "cta": "Explore Our Product"
+  },
+  "productCategories": {
+    "top": [
+      { "name": "Filtration", "icon": "🔧" },
+      { "name": "Pumps", "icon": "⚙️" },
+      { "name": "Air Blowers", "icon": "💨" },
+      { "name": "Pool Cleaning Equipment", "icon": "🧹" },
+      { "name": "Robotic Pool Cleaners", "icon": "🤖" }
+    ],
+    "tagline": "Trusted leader in pool equipment and technology solutions"
+  },
+  "technologySolutions": {
+    "title": "technology solutions",
+    "products": [
+      {
+        "title": "NN-FC-TM SERIES Filtration Combo",
+        "description": "Designed for easy setup of domestic pools, the NN-FC-TM SERIES Filtration Combo offers the ideal solution for home users seeking user-friendly operation and excellent filtration performance.",
+        "icon": "🔧"
+      },
+      {
+        "title": "NN-VSP-PP Variable-Speed Pumps",
+        "description": "NN-VSP-PP variable-speed pumps continuously adjust their water flow to match real-time system demand. This intelligent modulation not only optimizes energy use but also enhances the overall efficiency of plant operations.",
+        "icon": "⚙️"
+      },
+      {
+        "title": "Radial Flow Gas Pump",
+        "description": "The Radial Flow Gas Pump is a high-performance air-moving solution, also known as a ring blower, designed to deliver consistent high-pressure airflow for demanding industrial applications.",
+        "icon": "💨"
+      }
+    ],
+    "cta": "Explore Our Product"
+  },
+  "catalogue": {
+    "topCta": "Explore Our Product",
+    "title": "Our Catalogue",
+    "description": "Our digital catalogue redefines product discovery, visually immersive, technically robust, and intuitively structured. From spec sheets to standout visuals, everything you need to specify with confidence, all in one place.",
+    "downloadCta": "Download Now",
+    "mockups": [
+      {
+        "title": "PRODUCT CATALOGUE",
+        "subtitle": "Redefining water solutions for MODERN HOMES"
+      },
+      {
+        "title": "NN-AquaNova Elite"
+      },
+      {
+        "title": "NN-AquaNova Pro"
+      }
+    ]
+  },
+  "about": {
+    "title": "Crafting the Future of Water Spaces",
+    "description": "We're enabling a new era of swimming pool infrastructure - where design meets technology, and every solution is as functional as it is visually transparent. Our digital catalogue brings this vision to life: design-driven layouts, technically advanced details and crystal-clear product presentation. From precision specifications to stunning visuals, it's everything you need to build with confidence, all in one place.",
+    "cta": "Learn More About Us",
+    "icon": {
+      "type": "award",
+      "text": "Excellence in Innovation"
+    }
+  },
+  "stats": [
+    {
+      "icon": "🏊",
+      "value": "12,000+",
+      "label": "Installed in sites"
+    },
+    {
+      "icon": "🌍",
+      "value": "80+",
+      "label": "Exporting to countries"
+    },
+    {
+      "icon": "🤝",
+      "value": "100+",
+      "label": "Worldwide distributors"
+    }
+  ],
+  "clientStories": {
+    "title": "Clients Success\nStories",
+    "description": "Manufactured with care, trusted by professionals across every stage of the project. From blueprint to build, our partners rely on us for precision, performance, and peace of mind.",
+    "image": "Mountain lake installation"
+  },
+  "newsletter": {
+    "title": "Subscribe To Our Newsletter",
+    "subtitle": "Be the first to know about new arrivals and offers",
+    "placeholder": "Enter your email",
+    "button": "Subscribe",
+    "brand": "WIBI"
+  },
+  "footer": {
+    "quote": {
+      "label": "Get a Quote for Your Pool Business",
+      "headline": "Talk to us today.",
+      "button": "Contact our experts"
+    },
+    "about": {
+      "title": "About Us",
+      "background": "House with pool image"
+    }
+  },
+  "products": {
+    "Swimming Pools": {
+      "subcategories": [
+        { "name": "Standard Pool", "price": "₹2,50,000 - ₹5,00,000" },
+        { "name": "Infinity Pool", "price": "₹5,00,000 - ₹10,00,000" },
+        { "name": "Lap Pool", "price": "₹3,00,000 - ₹6,00,000" },
+        { "name": "Plunge Pool", "price": "₹1,50,000 - ₹3,00,000" }
+      ]
+    },
+    "Tiles in Pool": {
+      "subcategories": [
+        { "name": "Ceramic Tiles", "price": "₹150 - ₹300 per sq ft" },
+        { "name": "Porcelain Tiles", "price": "₹200 - ₹400 per sq ft" },
+        { "name": "Glass Mosaic Tiles", "price": "₹300 - ₹600 per sq ft" },
+        { "name": "Natural Stone Tiles", "price": "₹400 - ₹800 per sq ft" }
+      ]
+    },
+    "Water Bodies": {
+      "subcategories": [
+        { "name": "Fountains", "price": "₹50,000 - ₹2,00,000" },
+        { "name": "Waterfalls", "price": "₹1,00,000 - ₹5,00,000" },
+        { "name": "Ponds", "price": "₹30,000 - ₹1,50,000" },
+        { "name": "Streams", "price": "₹80,000 - ₹3,00,000" }
+      ]
+    },
+    "Dehumidifier": {
+      "subcategories": [
+        { "name": "Residential Dehumidifier", "price": "₹25,000 - ₹50,000" },
+        { "name": "Commercial Dehumidifier", "price": "₹50,000 - ₹2,00,000" },
+        { "name": "Industrial Dehumidifier", "price": "₹1,00,000 - ₹5,00,000" }
+      ]
+    },
+    "Koi Ponds": {
+      "subcategories": [
+        { "name": "Small Koi Pond", "price": "₹50,000 - ₹1,50,000" },
+        { "name": "Medium Koi Pond", "price": "₹1,50,000 - ₹4,00,000" },
+        { "name": "Large Koi Pond", "price": "₹4,00,000 - ₹10,00,000" }
+      ]
+    },
+    "Competition Pool": {
+      "subcategories": [
+        { "name": "Olympic Size Pool", "price": "₹50,00,000 - ₹1,00,00,000" },
+        { "name": "Training Pool", "price": "₹20,00,000 - ₹50,00,000" },
+        { "name": "Diving Pool", "price": "₹30,00,000 - ₹70,00,000" }
+      ]
+    },
+    "Spa": {
+      "subcategories": [
+        { "name": "Indoor Spa", "price": "₹3,00,000 - ₹8,00,000" },
+        { "name": "Outdoor Spa", "price": "₹2,00,000 - ₹6,00,000" },
+        { "name": "Portable Spa", "price": "₹1,00,000 - ₹3,00,000" }
+      ]
+    },
+    "Jacuzzi": {
+      "subcategories": [
+        { "name": "2-Person Jacuzzi", "price": "₹1,50,000 - ₹3,00,000" },
+        { "name": "4-Person Jacuzzi", "price": "₹2,50,000 - ₹5,00,000" },
+        { "name": "6-Person Jacuzzi", "price": "₹4,00,000 - ₹8,00,000" }
+      ]
+    },
+    "Sauna": {
+      "subcategories": [
+        { "name": "Traditional Sauna", "price": "₹2,00,000 - ₹5,00,000" },
+        { "name": "Infrared Sauna", "price": "₹1,50,000 - ₹4,00,000" },
+        { "name": "Steam Sauna", "price": "₹2,50,000 - ₹6,00,000" }
+      ]
+    },
+    "Steam": {
+      "subcategories": [
+        { "name": "Steam Room", "price": "₹3,00,000 - ₹8,00,000" },
+        { "name": "Steam Generator", "price": "₹1,00,000 - ₹3,00,000" },
+        { "name": "Steam Shower", "price": "₹2,00,000 - ₹5,00,000" }
+      ]
+    },
+    "Cryo Room": {
+      "subcategories": [
+        { "name": "Cryotherapy Chamber", "price": "₹15,00,000 - ₹30,00,000" },
+        { "name": "Cryo Sauna", "price": "₹10,00,000 - ₹20,00,000" }
+      ]
+    },
+    "Outdoor Furniture": {
+      "subcategories": [
+        { "name": "Poolside Chairs", "price": "₹5,000 - ₹25,000" },
+        { "name": "Sun Loungers", "price": "₹8,000 - ₹30,000" },
+        { "name": "Outdoor Tables", "price": "₹10,000 - ₹50,000" },
+        { "name": "Umbrellas", "price": "₹15,000 - ₹40,000" }
+      ]
+    },
+    "Outdoor Fireplaces": {
+      "subcategories": [
+        { "name": "Fire Pit", "price": "₹30,000 - ₹1,50,000" },
+        { "name": "Outdoor Fireplace", "price": "₹1,00,000 - ₹5,00,000" },
+        { "name": "Fire Table", "price": "₹50,000 - ₹2,00,000" }
+      ]
+    }
+  }
+}
+
